@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: aiBase
+  ai:
+    # DeepSeek —— 只用来做 Chat
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY}
+      base-url: https://api.deepseek.com
+      chat:
+        model: deepseek-v4-flash
+
+    # OpenAI starter 指向智谱 —— 只用来做 Embedding
+    openai:
+      api-key: ${ZHIPUAI_API_KEY}
+      base-url: https://open.bigmodel.cn/api/paas/v4
+      chat:
+        enabled: false  # 禁用 chat，只用 embedding
+      embedding:
+        enabled: true
+        options:
+          model: embedding-2
