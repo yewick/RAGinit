@@ -49,6 +49,15 @@
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <dependency>
+            <groupId>io.netty</groupId>
+            <artifactId>netty-resolver-dns-native-macos</artifactId>
+            <!--版本应与netty-resolver-dns 版本一致，Spring Boot 会自动管理-->
+            <classifier>osx-aarch_64</classifier> <!-- Apple Silicon (M1/M2/M3)-->
+            <!--或osx-x86_64 如果是IntelMac-->
+        </dependency>
+
     </dependencies>
     <dependencyManagement>
         <dependencies>
