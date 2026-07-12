@@ -6,6 +6,7 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.deepseek.DeepSeekAssistantMessage;
 import org.springframework.ai.deepseek.DeepSeekChatModel;
+import org.springframework.ai.deepseek.DeepSeekChatOptions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -74,4 +75,29 @@ public class ChatModelController {
         return map;
     }
 
+    @GetMapping("/runOption")
+    public String runTimeOptions(@RequestParam(value = "message" ,defaultValue = "one sentence introduce your llm")
+                                 String message,
+                                 @RequestParam(value = "temp", required = false)
+                                 Double temp)
+    {
+        System.out.println("message = " + message);
+        Prompt prompt;
+        if(temp == null)
+        {
+            prompt = new Prompt(message);
+            System.out.println("use default temp ...");
+        }
+        else
+        {
+            DeepSeekChatOptions builder = DeepSeekChatOptions.builder()
+                    .temperature(temp)
+                    .build();
+            System.out.println("right now temp = " + temp);
+            prompt = new Prompt(message,builder);
+        }
+
+        ChatResponse response = chatModel.call(prompt);
+        return response.getResult().getOutput().getText();
+    }
 }

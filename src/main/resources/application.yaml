@@ -8,7 +8,7 @@ spring:
       base-url: https://api.deepseek.com
       chat:
         model: deepseek-v4-flash
-
+        temperature: 0.8
     # OpenAI starter 指向智谱 —— 只用来做 Embedding
     openai:
       api-key: ${ZHIPUAI_API_KEY}
